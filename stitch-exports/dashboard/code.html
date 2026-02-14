@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Habit &amp; Task Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<!-- Top Section: Header & Search -->
+<header class="p-6 pb-4">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full overflow-hidden border-2 border-primary/30">
+<img alt="User profile avatar smiling" class="w-full h-full object-cover" data-alt="User profile avatar smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkw__kHW5SxFfBjWeaF81BhlEBHJHaSNYn42gwj3PTLFIqlpPEsu40gOuxs3s9GH7mCfIqclk4owPJJX0ohFmm8dIPcVXlY1cgJm-r9RDJiT7eV8exAMuiGoiC4zHAfON57gifNgiM81BgCw4Z50_6YDqs3sEv7BnSlbGVbRp-HnOse-SJ3Xk2xhWVMn9EFui2y6I8C4zW_aFZAiS-Zt3AYj0OfoLPxximxn1N0_foPG3QFaBfG5Kcmd9lW29hYM-uAvqh-i8pKYv9"/>
+</div>
+<div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Good Morning,</p>
+<h1 class="text-xl font-bold tracking-tight">Alex Rivera</h1>
+</div>
+</div>
+<button class="size-10 flex items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white dark:bg-slate-900/50 border-none rounded-xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary text-sm shadow-sm" placeholder="Search tasks or habits..." type="text"/>
+</div>
+</header>
+<!-- Summary Cards Grid -->
+<section class="px-6 py-2">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xl">assignment</span>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Tasks</p>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">24</p>
+<span class="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">+5%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-emerald-500 text-xl">check_circle</span>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Completed</p>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">18</p>
+<span class="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">+2%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-orange-500 text-xl">bolt</span>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Active Habits</p>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">6</p>
+<span class="text-[10px] font-bold text-slate-400 bg-slate-400/10 px-1.5 py-0.5 rounded-full">0%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-rose-500 text-xl">local_fire_department</span>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Best Streak</p>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">12<span class="text-sm font-medium text-slate-400 ml-1">days</span></p>
+<span class="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">+3%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Habit Tracker: Horizontal Scroll -->
+<section class="mt-8">
+<div class="px-6 flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Habit Tracker</h2>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<div class="flex overflow-x-auto px-6 gap-4 no-scrollbar">
+<!-- Habit Item -->
+<div class="flex-shrink-0 w-32 bg-white dark:bg-slate-900 p-4 rounded-2xl flex flex-col items-center border border-slate-100 dark:border-slate-800/50">
+<div class="relative size-14 mb-3">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-100 dark:stroke-slate-800" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="75, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+</div>
+</div>
+<p class="text-sm font-bold mb-1">Hydrate</p>
+<span class="text-[10px] text-slate-400 mb-3 font-medium">5/8 glasses</span>
+<button class="w-full py-1.5 bg-primary text-white text-xs font-bold rounded-lg">Mark Done</button>
+</div>
+<!-- Habit Item -->
+<div class="flex-shrink-0 w-32 bg-white dark:bg-slate-900 p-4 rounded-2xl flex flex-col items-center border border-slate-100 dark:border-slate-800/50">
+<div class="relative size-14 mb-3">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-100 dark:stroke-slate-800" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="40, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+</div>
+</div>
+<p class="text-sm font-bold mb-1">Read</p>
+<span class="text-[10px] text-slate-400 mb-3 font-medium">12/30 mins</span>
+<button class="w-full py-1.5 bg-primary text-white text-xs font-bold rounded-lg">Mark Done</button>
+</div>
+<!-- Habit Item -->
+<div class="flex-shrink-0 w-32 bg-white dark:bg-slate-900 p-4 rounded-2xl flex flex-col items-center border border-slate-100 dark:border-slate-800/50">
+<div class="relative size-14 mb-3">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-100 dark:stroke-slate-800" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">fitness_center</span>
+</div>
+</div>
+<p class="text-sm font-bold mb-1">Gym</p>
+<span class="text-[10px] text-emerald-500 mb-3 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">check</span>Completed
+                </span>
+<button class="w-full py-1.5 bg-primary/20 text-primary text-xs font-bold rounded-lg">Undo</button>
+</div>
+<!-- Habit Item -->
+<div class="flex-shrink-0 w-32 bg-white dark:bg-slate-900 p-4 rounded-2xl flex flex-col items-center border border-slate-100 dark:border-slate-800/50">
+<div class="relative size-14 mb-3">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-100 dark:stroke-slate-800" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="10, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">self_improvement</span>
+</div>
+</div>
+<p class="text-sm font-bold mb-1">Meditate</p>
+<span class="text-[10px] text-slate-400 mb-3 font-medium">0/10 mins</span>
+<button class="w-full py-1.5 bg-primary text-white text-xs font-bold rounded-lg">Mark Done</button>
+</div>
+</div>
+</section>
+<!-- Task List -->
+<section class="mt-8 px-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Daily Tasks</h2>
+<div class="flex gap-2">
+<button class="size-8 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-500">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+</button>
+<button class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Priority Categories -->
+<div class="space-y-6">
+<!-- High Priority -->
+<div>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-1 h-4 bg-primary rounded-full"></div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">High Priority</h3>
+</div>
+<div class="space-y-3">
+<!-- Task Item -->
+<div class="group relative bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center gap-4">
+<input class="size-5 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary dark:bg-slate-800" type="checkbox"/>
+<div class="flex-1">
+<p class="text-sm font-bold">Finish Project Proposal</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-[10px] flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Today, 5:00 PM
+                                </span>
+<span class="text-[10px] px-1.5 py-0.5 bg-primary/10 text-primary rounded-md font-bold uppercase">Work</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">drag_indicator</span>
+</div>
+</div>
+</div>
+<!-- Medium Priority -->
+<div>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-1 h-4 bg-slate-400 rounded-full"></div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Medium Priority</h3>
+</div>
+<div class="space-y-3">
+<!-- Task Item -->
+<div class="group relative bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center gap-4">
+<input class="size-5 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary dark:bg-slate-800" type="checkbox"/>
+<div class="flex-1">
+<p class="text-sm font-bold">Grocery Shopping</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-[10px] flex items-center gap-1 text-slate-500 font-medium">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Tomorrow
+                                </span>
+<span class="text-[10px] px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-md font-bold uppercase">Life</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">drag_indicator</span>
+</div>
+<!-- Task Item -->
+<div class="group relative bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center gap-4">
+<input checked="" class="size-5 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary dark:bg-slate-800" type="checkbox"/>
+<div class="flex-1">
+<p class="text-sm font-bold line-through text-slate-400">Call Mom</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-[10px] flex items-center gap-1 text-slate-400 font-medium">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Completed
+                                </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Voice Control FAB -->
+<button class="fixed bottom-28 right-6 size-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-3xl">mic</span>
+<span class="absolute inset-0 rounded-full bg-primary animate-ping opacity-25"></span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800/50 px-6 py-3 flex items-center justify-between z-40">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">target</span>
+<span class="text-[10px] font-bold">Habits</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-[10px] font-bold">Tasks</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</a>
+</nav>
+</body></html>

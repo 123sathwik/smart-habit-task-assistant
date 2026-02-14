@@ -1,0 +1,32 @@
+
+> smart-habit-task-assistant@0.0.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+(node:3376) ExperimentalWarning: Support for loading ES Module in require() is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[32m✓[39m 70 modules transformed.
+[1m[33m[plugin:vite:reporter][39m[22m [33m[plugin vite:reporter] 
+(!) C:/Users/Admin/OneDrive/smart-habit-task-assistant/node_modules/firebase/firestore/dist/esm/index.esm.js is dynamically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/context/AuthContext.jsx but also statically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/App.jsx, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/services/firebase.js, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/habitService.js, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/reminderEngine.js, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/taskService.js, dynamic import will not move module into another chunk.
+[39m
+[1m[33m[plugin:vite:reporter][39m[22m [33m[plugin vite:reporter] 
+(!) C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/services/firebase.js is dynamically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/context/AuthContext.jsx but also statically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/App.jsx, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/context/AuthContext.jsx, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/habitService.js, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/reminderEngine.js, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/taskService.js, dynamic import will not move module into another chunk.
+[39m
+[1m[33m[plugin:vite:reporter][39m[22m [33m[plugin vite:reporter] 
+(!) C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/reminderEngine.js is dynamically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/App.jsx but also statically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/App.jsx, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/pages/Settings.jsx, dynamic import will not move module into another chunk.
+[39m
+[1m[33m[plugin:vite:reporter][39m[22m [33m[plugin vite:reporter] 
+(!) C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/utils/voiceCommands.js is dynamically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/App.jsx but also statically imported by C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/pages/Dashboard.jsx, C:/Users/Admin/OneDrive/smart-habit-task-assistant/src/pages/Settings.jsx, dynamic import will not move module into another chunk.
+[39m
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.97 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+[2mdist/[22m[35massets/index-BJJuipTd.css  [39m[1m[2m 42.11 kB[22m[1m[22m[2m │ gzip:   7.50 kB[22m
+[2mdist/[22m[36massets/index-CON0js8q.js   [39m[1m[33m727.51 kB[39m[22m[2m │ gzip: 183.05 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 3.07s[39m
